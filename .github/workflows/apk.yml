@@ -16,6 +16,7 @@ jobs:
           java-version: 17
       - name: Build
         run: |
+          unzip -o 'dhara-new*.zip'
           mkdir www
           cp index.html app.js config.js manifest.json icon.svg www/
           npm init -y
