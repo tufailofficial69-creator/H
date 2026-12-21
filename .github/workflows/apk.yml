@@ -16,13 +16,14 @@ jobs:
           java-version: 17
       - name: Build
         run: |
-          unzip -o 'dhara-new*.zip'
+          unzip -o 'dhara-v2*.zip'
           mkdir www
           cp index.html app.js config.js manifest.json icon.svg www/
           npm init -y
-          npm install @capacitor/core@6.1.2 @capacitor/cli@6.1.2 @capacitor/android@6.1.2
+          npm install @capacitor/core@6.1.2 @capacitor/cli@6.1.2 @capacitor/android@6.1.2 @capacitor/app@6.0.1 @capacitor/browser@6.0.2
           npx cap init Dhara com.dhara.app --web-dir www
           npx cap add android
+          sed -i 's#</intent-filter>#</intent-filter><intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="com.dhara.app"/></intent-filter>#' android/app/src/main/AndroidManifest.xml
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
